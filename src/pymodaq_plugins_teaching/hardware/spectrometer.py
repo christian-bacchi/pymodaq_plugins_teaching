@@ -42,6 +42,7 @@ class Spectrometer:
 
         self._amp = 10
         self._noise = 0.5
+        #self._noise = 0
         self._wh = 2
         self._grating = self.gratings[0]
 
@@ -239,6 +240,7 @@ class Spectrometer:
         width = self._wh * (1 + self._amp/10)
         response = (self._amp * gauss1D(lambda_axis, self._lambda0, width)
                     * (1+0.5 * np.sin(self._amp/10) * np.sin((lambda_axis-self._lambda0) / (self._wh))))
+        #response = self._amp * gauss1D(lambda_axis, self._lambda0, width)
         if self.satellite_lines:
             for position, relative_amplitude in self.satellite_positions:
                 response = response + self._amp * relative_amplitude * gauss1D(lambda_axis, position, width)
